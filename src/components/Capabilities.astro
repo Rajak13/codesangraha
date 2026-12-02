@@ -1,0 +1,332 @@
+---
+import { ArrowRight } from '@lucide/astro';
+---
+
+<section
+  id="capabilities-section"
+  data-nav-surface="light"
+  class="relative z-20 bg-[#f1efe9] py-24 text-[#171918] sm:py-32"
+>
+  <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+    <!-- Editorial Header Row -->
+    <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <div class="flex items-center gap-2">
+          <span class="h-2 w-2 bg-accent"></span>
+          <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-[#575b58]">
+            Capabilities &amp; Impact
+          </span>
+        </div>
+
+        <h2 class="mt-5 text-[clamp(2rem,4.4vw,3.75rem)] leading-[1.08] font-normal tracking-[-0.03em] text-[#171918]">
+          More than code.<br />
+          Built for
+          <span class="bg-accent px-2 py-0.5 font-display text-[#041108]">real scale.</span>
+        </h2>
+      </div>
+
+      <div class="lg:col-span-5 lg:pb-1">
+        <p class="max-w-md text-[15px] leading-[1.6] text-[#4b4f4c] sm:text-base">
+          Seven core engineering disciplines unified into three focused pillars—clean
+          architecture, rapid delivery, and measurable outcomes.
+        </p>
+      </div>
+    </div>
+
+    <!-- Staggered 3-Card Stage over Crosshair Grid -->
+    <div class="relative mt-16 sm:mt-20">
+      <!-- Architectural Crosshair Grid Backdrop (Desktop) -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-0 bottom-8 hidden border border-[#171918]/10 md:block"
+      >
+        <div
+          class="h-full w-full [background-image:linear-gradient(to_right,rgba(23,25,24,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(23,25,24,0.08)_1px,transparent_1px)] [background-size:12.5%_25%]"
+        ></div>
+        <!-- Corner & Mid Crosshairs -->
+        <span class="absolute -top-2.5 left-[25%] -translate-x-1/2 font-mono text-xs text-[#171918]/30">+</span>
+        <span class="absolute -top-2.5 left-[50%] -translate-x-1/2 font-mono text-xs text-[#171918]/30">+</span>
+        <span class="absolute -top-2.5 left-[75%] -translate-x-1/2 font-mono text-xs text-[#171918]/30">+</span>
+        <span class="absolute top-[25%] left-[25%] -translate-x-1/2 -translate-y-1/2 font-mono text-xs text-[#171918]/30">+</span>
+        <span class="absolute top-[25%] left-[75%] -translate-x-1/2 -translate-y-1/2 font-mono text-xs text-[#171918]/30">+</span>
+        <span class="absolute bottom-[25%] left-[25%] -translate-x-1/2 translate-y-1/2 font-mono text-xs text-[#171918]/30">+</span>
+        <span class="absolute bottom-[25%] left-[75%] -translate-x-1/2 translate-y-1/2 font-mono text-xs text-[#171918]/30">+</span>
+      </div>
+
+      <!-- 3 Staggered Cards -->
+      <div class="relative z-10 grid grid-cols-1 items-start gap-6 md:grid-cols-3 md:gap-5 lg:gap-7">
+        <!-- Card 01: Web & Product -->
+        <article
+          data-cap-card="0"
+          tabindex="0"
+          class="cap-card group cursor-pointer rounded-[6px] border p-6 transition-all duration-300 sm:p-7 md:mt-20"
+        >
+          <div class="flex items-center gap-2">
+            <span class="cap-dot h-1.5 w-1.5 transition-colors duration-300"></span>
+            <span class="cap-eyebrow font-mono text-[11px] tracking-[0.16em] uppercase transition-colors duration-300">
+              01 / Web &amp; Product
+            </span>
+          </div>
+
+          <!-- Geometric Comparison Diagram -->
+          <div class="my-8 flex items-center gap-5">
+            <svg
+              width="108"
+              height="108"
+              viewBox="0 0 108 108"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="shrink-0"
+            >
+              <rect width="108" height="108" class="cap-svg-muted transition-colors duration-300" />
+              <rect y="36" width="72" height="72" class="cap-svg-accent transition-colors duration-300" />
+            </svg>
+            <div class="flex flex-col gap-2 font-mono text-[10px] tracking-[0.14em] uppercase">
+              <span class="cap-muted-text transition-colors duration-300">Legacy Bloat</span>
+              <span class="cap-accent-text font-medium transition-colors duration-300">Code Sangraha</span>
+            </div>
+          </div>
+
+          <div class="text-[clamp(2rem,3vw,2.75rem)] leading-none font-normal tracking-[-0.03em]">
+            &lt; 1s Load
+          </div>
+
+          <p class="cap-body mt-4 text-[13.5px] leading-[1.6] transition-colors duration-300">
+            Lightning-fast websites, web applications, and accessible UI/UX systems engineered to
+            rank, convert, and scale cleanly.
+          </p>
+
+          <div class="cap-tags mt-5 flex flex-wrap gap-1.5 border-t pt-4 font-mono text-[10px] tracking-[0.1em] uppercase transition-colors duration-300">
+            <span class="cap-pill px-2 py-1">Websites</span>
+            <span class="cap-pill px-2 py-1">Web Apps</span>
+            <span class="cap-pill px-2 py-1">UI/UX</span>
+          </div>
+        </article>
+
+        <!-- Card 02: Custom Software & Mobile (Default Active) -->
+        <article
+          data-cap-card="1"
+          data-active="true"
+          tabindex="0"
+          class="cap-card group cursor-pointer rounded-[6px] border p-6 transition-all duration-300 sm:p-7"
+        >
+          <div class="flex items-center gap-2">
+            <span class="cap-dot h-1.5 w-1.5 transition-colors duration-300"></span>
+            <span class="cap-eyebrow font-mono text-[11px] tracking-[0.16em] uppercase transition-colors duration-300">
+              02 / Custom &amp; Mobile
+            </span>
+          </div>
+
+          <!-- Rising Architecture Curve Diagram -->
+          <div class="my-8">
+            <svg
+              width="148"
+              height="108"
+              viewBox="0 0 148 108"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-[108px] w-auto"
+            >
+              <path
+                d="M2 106C6 82 14 70 30 68C44 66 52 60 62 46L62 106H2Z"
+                class="cap-svg-outline transition-colors duration-300"
+                stroke-width="1.2"
+              />
+              <path
+                d="M62 46C72 22 82 14 102 14C122 14 134 6 146 2V106H62V46Z"
+                class="cap-svg-accent transition-colors duration-300"
+              />
+            </svg>
+          </div>
+
+          <div class="text-[clamp(2rem,3vw,2.75rem)] leading-none font-normal tracking-[-0.03em]">
+            28+ Launches
+          </div>
+
+          <p class="cap-body mt-4 text-[13.5px] leading-[1.6] transition-colors duration-300">
+            Tailored software, cross-platform iOS &amp; Android apps, and modern e-commerce
+            platforms built around your exact business workflows.
+          </p>
+
+          <div class="cap-tags mt-5 flex flex-wrap gap-1.5 border-t pt-4 font-mono text-[10px] tracking-[0.1em] uppercase transition-colors duration-300">
+            <span class="cap-pill px-2 py-1">Mobile Apps</span>
+            <span class="cap-pill px-2 py-1">Custom APIs</span>
+            <span class="cap-pill px-2 py-1">E-commerce</span>
+          </div>
+        </article>
+
+        <!-- Card 03: Cloud, DevOps & Scale + Docked Green CTA -->
+        <div class="flex flex-col gap-3 md:mt-20">
+          <article
+            data-cap-card="2"
+            tabindex="0"
+            class="cap-card group cursor-pointer rounded-[6px] border p-6 transition-all duration-300 sm:p-7"
+          >
+            <div class="flex items-center gap-2">
+              <span class="cap-dot h-1.5 w-1.5 transition-colors duration-300"></span>
+              <span class="cap-eyebrow font-mono text-[11px] tracking-[0.16em] uppercase transition-colors duration-300">
+                03 / Cloud &amp; DevOps
+              </span>
+            </div>
+
+            <!-- Compression / Overhead Funnel Diagram -->
+            <div class="my-8">
+              <svg
+                width="180"
+                height="108"
+                viewBox="0 0 180 108"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-[108px] w-auto"
+              >
+                <path
+                  d="M78 24C112 44 136 48 164 48V60C136 60 112 64 78 84V24Z"
+                  class="cap-svg-muted transition-colors duration-300"
+                  opacity="0.45"
+                />
+                <circle cx="52" cy="54" r="46" class="cap-svg-deep transition-colors duration-300" />
+                <text
+                  x="52"
+                  y="58"
+                  text-anchor="middle"
+                  class="fill-white font-mono text-[13px] font-medium tracking-wider"
+                >
+                  OPS
+                </text>
+                <circle cx="164" cy="54" r="7" class="cap-svg-accent transition-colors duration-300" />
+              </svg>
+            </div>
+
+            <div class="text-[clamp(2rem,3vw,2.75rem)] leading-none font-normal tracking-[-0.03em]">
+              99.9% Uptime
+            </div>
+
+            <p class="cap-body mt-4 text-[13.5px] leading-[1.6] transition-colors duration-300">
+              Automated CI/CD pipelines, resilient cloud infrastructure, and zero-downtime
+              deployments that keep releases predictable.
+            </p>
+
+            <div class="cap-tags mt-5 flex flex-wrap gap-1.5 border-t pt-4 font-mono text-[10px] tracking-[0.1em] uppercase transition-colors duration-300">
+              <span class="cap-pill px-2 py-1">Cloud Infra</span>
+              <span class="cap-pill px-2 py-1">CI/CD</span>
+              <span class="cap-pill px-2 py-1">Monitoring</span>
+            </div>
+          </article>
+
+          <!-- Docked Signal-Green CTA Bar -->
+          <a
+            href="/services"
+            class="group flex items-center justify-between rounded-[6px] bg-accent px-5 py-4 text-[13px] font-semibold text-[#041108] transition-colors hover:bg-accent-bright"
+          >
+            <span>Explore All Services</span>
+            <ArrowRight class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Default (Muted Light Stone Card) */
+  .cap-card {
+    background-color: #eae6dd;
+    border-color: rgba(23, 25, 24, 0.14);
+    color: #171918;
+  }
+  .cap-dot {
+    background-color: #575b58;
+  }
+  .cap-eyebrow,
+  .cap-muted-text {
+    color: #575b58;
+  }
+  .cap-accent-text {
+    color: #16a34a;
+  }
+  .cap-body {
+    color: #4b4f4c;
+  }
+  .cap-tags {
+    border-color: rgba(23, 25, 24, 0.1);
+  }
+  .cap-pill {
+    background-color: rgba(23, 25, 24, 0.06);
+    color: #3a3e3b;
+  }
+  .cap-svg-muted {
+    fill: #ccc6b9;
+  }
+  .cap-svg-deep {
+    fill: #5a5d58;
+  }
+  .cap-svg-accent {
+    fill: #5a5d58;
+  }
+  .cap-svg-outline {
+    fill: transparent;
+    stroke: rgba(23, 25, 24, 0.25);
+  }
+
+  /* Active / Hovered Dark Charcoal Card */
+  .cap-card[data-active='true'] {
+    background-color: #1c1e1c;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #f4f6f5;
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.28);
+  }
+  .cap-card[data-active='true'] .cap-dot {
+    background-color: #4ade80;
+  }
+  .cap-card[data-active='true'] .cap-eyebrow {
+    color: #e4e7e5;
+  }
+  .cap-card[data-active='true'] .cap-muted-text {
+    color: #9ca39f;
+  }
+  .cap-card[data-active='true'] .cap-accent-text {
+    color: #4ade80;
+  }
+  .cap-card[data-active='true'] .cap-body {
+    color: #b8bfbb;
+  }
+  .cap-card[data-active='true'] .cap-tags {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  .cap-card[data-active='true'] .cap-pill {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #d6dcd8;
+  }
+  .cap-card[data-active='true'] .cap-svg-muted {
+    fill: #b9b3a6;
+  }
+  .cap-card[data-active='true'] .cap-svg-deep {
+    fill: #343734;
+  }
+  .cap-card[data-active='true'] .cap-svg-accent {
+    fill: #4ade80;
+  }
+  .cap-card[data-active='true'] .cap-svg-outline {
+    fill: transparent;
+    stroke: rgba(255, 255, 255, 0.3);
+  }
+</style>
+
+<script>
+  const cards = Array.from(document.querySelectorAll('[data-cap-card]')) as HTMLElement[];
+
+  const activateCard = (target: HTMLElement) => {
+    cards.forEach((card) => {
+      if (card === target) {
+        card.setAttribute('data-active', 'true');
+      } else {
+        card.removeAttribute('data-active');
+      }
+    });
+  };
+
+  cards.forEach((card) => {
+    card.addEventListener('mouseenter', () => activateCard(card));
+    card.addEventListener('focus', () => activateCard(card));
+  });
+</script>

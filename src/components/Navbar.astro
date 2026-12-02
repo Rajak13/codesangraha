@@ -1,0 +1,257 @@
+---
+import { ArrowUpRight, Layers, Briefcase, Users, Info, Mail, Home } from '@lucide/astro';
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'Home', href: '/', icon: Home },
+  { label: 'Services', href: '/services', icon: Layers },
+  { label: 'Portfolio', href: '/portfolio', icon: Briefcase },
+  { label: 'Team', href: '/team', icon: Users },
+  { label: 'About', href: '/about', icon: Info },
+  { label: 'Contact', href: '/contact', icon: Mail },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+};
+---
+
+<header
+  id="site-navbar"
+  data-nav-theme="dark"
+  data-scrolled="false"
+  class="fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300"
+>
+  <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-10">
+    <!-- Brand Mark -->
+    <a
+      href="/"
+      class="group flex items-center gap-2.5 transition-opacity hover:opacity-85"
+      aria-label="Code Sangraha Home"
+    >
+      <img
+        src="/assets/images/logo.jpg"
+        alt="Code Sangraha"
+        width="32"
+        height="32"
+        class="h-8 w-8 rounded-[3px] bg-white object-contain p-0.5 transition-transform duration-300 group-hover:scale-105"
+      />
+      <span class="nav-brand hidden font-mono text-xs tracking-[0.14em] uppercase sm:inline-block">
+        Code Sangraha
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Primary Navigation">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            data-active={isActive(link.href) ? 'true' : undefined}
+            class="nav-link relative py-1 text-[13px] font-medium tracking-wide transition-colors duration-200"
+          >
+            {link.label}
+            {isActive(link.href) && (
+              <span class="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-accent" />
+            )}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Desktop Right Actions -->
+    <div class="hidden items-center gap-2.5 lg:flex">
+      <a
+        href="/portfolio"
+        class="nav-secondary inline-flex items-center gap-1.5 border px-4 py-2 text-[13px] font-medium transition-colors"
+      >
+        <span>See Work</span>
+      </a>
+      <a
+        href="/quote"
+        class="group inline-flex items-center gap-1.5 bg-accent px-4 py-2 text-[13px] font-semibold text-[#041108] transition-colors hover:bg-accent-bright"
+      >
+        <span>Get a Quote</span>
+        <ArrowUpRight class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      class="nav-toggle flex h-9 w-9 flex-col items-end justify-center gap-1.5 lg:hidden"
+    >
+      <span class="h-[1.5px] w-6 bg-current transition-transform duration-300" data-bar="top"></span>
+      <span class="h-[1.5px] w-4 bg-current transition-all duration-300" data-bar="bottom"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div
+  id="mobile-drawer"
+  class="fixed inset-0 z-40 hidden flex-col justify-between bg-surface/95 px-6 pt-24 pb-10 backdrop-blur-xl lg:hidden"
+>
+  <nav class="flex flex-col gap-5" aria-label="Mobile Navigation">
+    {
+      navLinks.map((link, idx) => {
+        const Icon = link.icon;
+        return (
+          <a
+            href={link.href}
+            class:list={[
+              'flex items-center justify-between border-b border-white/10 pb-3 text-2xl font-medium tracking-tight transition-colors',
+              isActive(link.href) ? 'text-accent-bright' : 'text-ink/85 hover:text-ink',
+            ]}
+          >
+            <span class="flex items-center gap-3">
+              <Icon class="h-5 w-5 text-accent/80" />
+              <span>{link.label}</span>
+            </span>
+            <span class="font-mono text-xs text-ink-muted">0{idx + 1}</span>
+          </a>
+        );
+      })
+    }
+  </nav>
+
+  <div class="flex flex-col gap-3">
+    <a
+      href="/quote"
+      class="flex items-center justify-between bg-accent px-5 py-3.5 text-sm font-semibold text-[#041108]"
+    >
+      <span>Get a Quote</span>
+      <ArrowUpRight class="h-4 w-4" />
+    </a>
+    <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+      Nepal &bull; Think Software Think Us
+    </p>
+  </div>
+</div>
+
+<style>
+  /* Dark Surface (default & at top of hero) */
+  #site-navbar[data-nav-theme='dark'][data-scrolled='false'] {
+    background-color: transparent;
+    border-color: transparent;
+  }
+  #site-navbar[data-nav-theme='dark'][data-scrolled='true'] {
+    background-color: rgba(7, 9, 8, 0.92);
+    backdrop-filter: blur(12px);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  #site-navbar[data-nav-theme='dark'] .nav-brand,
+  #site-navbar[data-nav-theme='dark'] .nav-toggle {
+    color: #f4f6f5;
+  }
+  #site-navbar[data-nav-theme='dark'] .nav-link {
+    color: rgba(244, 246, 245, 0.65);
+  }
+  #site-navbar[data-nav-theme='dark'] .nav-link:hover,
+  #site-navbar[data-nav-theme='dark'] .nav-link[data-active='true'] {
+    color: #f4f6f5;
+  }
+  #site-navbar[data-nav-theme='dark'] .nav-secondary {
+    border-color: rgba(255, 255, 255, 0.16);
+    background-color: rgba(255, 255, 255, 0.04);
+    color: rgba(244, 246, 245, 0.9);
+  }
+  #site-navbar[data-nav-theme='dark'] .nav-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.32);
+    background-color: rgba(255, 255, 255, 0.09);
+  }
+
+  /* Light Surface (when over warm-stone light sections) */
+  #site-navbar[data-nav-theme='light'] {
+    background-color: rgba(241, 239, 233, 0.94);
+    backdrop-filter: blur(12px);
+    border-color: rgba(23, 25, 24, 0.1);
+  }
+  #site-navbar[data-nav-theme='light'] .nav-brand,
+  #site-navbar[data-nav-theme='light'] .nav-toggle {
+    color: #171918;
+  }
+  #site-navbar[data-nav-theme='light'] .nav-link {
+    color: rgba(23, 25, 24, 0.62);
+  }
+  #site-navbar[data-nav-theme='light'] .nav-link:hover,
+  #site-navbar[data-nav-theme='light'] .nav-link[data-active='true'] {
+    color: #171918;
+  }
+  #site-navbar[data-nav-theme='light'] .nav-secondary {
+    border-color: rgba(23, 25, 24, 0.18);
+    background-color: rgba(23, 25, 24, 0.04);
+    color: #171918;
+  }
+  #site-navbar[data-nav-theme='light'] .nav-secondary:hover {
+    border-color: rgba(23, 25, 24, 0.38);
+    background-color: rgba(23, 25, 24, 0.08);
+  }
+</style>
+
+<script>
+  const navbar = document.getElementById('site-navbar');
+  const lightSections = Array.from(document.querySelectorAll('[data-nav-surface="light"]'));
+
+  const updateNavbarTheme = () => {
+    if (!navbar) return;
+    navbar.dataset.scrolled = window.scrollY > 36 ? 'true' : 'false';
+
+    let overLight = false;
+    for (const sec of lightSections) {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= 32 && rect.bottom > 32) {
+        overLight = true;
+        break;
+      }
+    }
+    navbar.dataset.navTheme = overLight ? 'light' : 'dark';
+  };
+
+  updateNavbarTheme();
+  window.addEventListener('scroll', () => requestAnimationFrame(updateNavbarTheme), {
+    passive: true,
+  });
+
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-drawer');
+  const topBar = toggleBtn?.querySelector('[data-bar="top"]') as HTMLElement | null;
+  const bottomBar = toggleBtn?.querySelector('[data-bar="bottom"]') as HTMLElement | null;
+
+  const closeDrawer = () => {
+    if (!drawer || drawer.classList.contains('hidden')) return;
+    drawer.classList.add('hidden');
+    drawer.classList.remove('flex');
+    toggleBtn?.setAttribute('aria-expanded', 'false');
+    topBar?.style.removeProperty('transform');
+    bottomBar?.style.removeProperty('width');
+    bottomBar?.style.removeProperty('transform');
+  };
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = drawer?.classList.contains('hidden') === false;
+    if (isOpen) {
+      closeDrawer();
+    } else {
+      drawer?.classList.remove('hidden');
+      drawer?.classList.add('flex');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      topBar?.style.setProperty('transform', 'translateY(3.5px) rotate(45deg)');
+      bottomBar?.style.setProperty('width', '1.5rem');
+      bottomBar?.style.setProperty('transform', 'translateY(-3.5px) rotate(-45deg)');
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDrawer();
+  });
+
+  drawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeDrawer);
+  });
+</script>

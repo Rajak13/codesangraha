@@ -1,0 +1,270 @@
+---
+import { ArrowRight, ArrowUpRight, ArrowDown, Terminal, MapPin } from '@lucide/astro';
+---
+
+<section id="hero-section" class="relative min-h-dvh w-full bg-surface">
+  <!-- Background Video + Scrims (extends slightly below 100dvh so pixel cutouts reveal video on scroll) -->
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-[calc(100%+7rem)] overflow-hidden">
+    <video
+      id="hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster="/assets/images/hero-poster.jpg"
+      class="h-full w-full object-cover opacity-70 will-change-transform"
+    >
+      <source src="/assets/video/hero-bg.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Editorial Dark Scrims for Readability -->
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/35 to-black/90"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-black/70 via-transparent to-black/45"
+    ></div>
+  </div>
+
+  <!-- Main Editorial Grid Container -->
+  <div
+    class="relative z-10 mx-auto flex min-h-dvh max-w-[1440px] flex-col justify-between px-5 pt-24 pb-10 sm:px-8 sm:pt-28 sm:pb-12 lg:px-10 lg:pt-28 lg:pb-14"
+  >
+    <!-- Top Architectural Markers -->
+    <div class="pointer-events-none flex items-start justify-between">
+      <!-- Mobile top-left corner bracket -->
+      <span class="font-mono text-xs text-white/45 lg:hidden">&#8988;</span>
+      <span class="hidden lg:block"></span>
+
+      <!-- Right-side corner bracket + green double-square signal -->
+      <div class="flex flex-col items-end gap-8">
+        <span class="hidden font-mono text-xs text-white/45 lg:inline">&#8989;</span>
+        <div class="flex items-center gap-1.5" aria-hidden="true">
+          <span class="signal-dot-a h-2 w-2 bg-accent"></span>
+          <span class="signal-dot-b h-2 w-2 bg-accent"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top-Left Intro + CTAs -->
+    <div class="animate-editorial mt-4 max-w-md lg:mt-0">
+      <div class="mb-4 inline-flex items-center gap-2 border border-white/15 bg-black/40 px-3 py-1 backdrop-blur-sm">
+        <MapPin class="h-3 w-3 text-accent" />
+        <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-ink/80">
+          Nepal &bull; Think Software Think Us
+        </span>
+      </div>
+
+      <p class="text-[15px] leading-[1.55] font-normal text-ink/90 sm:text-base">
+        Code Sangraha is a software agency where clean architecture meets rapid execution. From
+        custom web apps to scalable platforms, we engineer digital products built to ship fast and
+        scale.
+      </p>
+
+      <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <!-- Framed Primary Editorial Button -->
+        <a
+          href="/quote"
+          class="group inline-flex w-full border border-white/25 p-[3px] transition-colors hover:border-accent sm:w-auto"
+        >
+          <span
+            class="flex w-full items-center justify-between gap-6 bg-ink px-5 py-3 text-[13px] font-medium text-[#070908] transition-colors group-hover:bg-accent group-hover:text-[#041108] sm:w-auto sm:justify-start"
+          >
+            <span>Start a Project</span>
+            <ArrowRight class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </span>
+        </a>
+
+        <!-- Secondary Link -->
+        <a
+          href="/portfolio"
+          class="group flex items-center justify-between border-b border-white/20 pb-2 text-[13px] font-medium text-ink/90 transition-colors hover:border-accent hover:text-ink sm:justify-start sm:gap-2.5 sm:border-b-0 sm:pb-0"
+        >
+          <span class="relative">
+            See Our Work
+            <span
+              class="absolute -bottom-1 left-0 hidden h-[1.5px] w-4 bg-accent transition-all duration-300 group-hover:w-full sm:block"
+            ></span>
+          </span>
+          <ArrowUpRight class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Middle Brand Wordmark + Right Vertical Label -->
+    <div id="hero-wordmark" class="relative my-10 flex items-center justify-between will-change-transform lg:my-8">
+      <h1
+        class="animate-editorial delay-200 font-display text-[clamp(2.75rem,9.5vw,7.5rem)] leading-[0.95] font-normal tracking-[-0.02em] text-ink select-none"
+      >
+        Code Sangraha
+      </h1>
+
+      <!-- Vertical Mono Tag (Desktop) -->
+      <span
+        class="hidden font-mono text-[10px] tracking-[0.24em] uppercase text-ink/45 [writing-mode:vertical-rl] rotate-180 lg:inline-block"
+      >
+        Software Agency
+      </span>
+    </div>
+
+    <!-- Crosshair Divider Marks -->
+    <div class="pointer-events-none flex items-center justify-between font-mono text-xs text-white/35">
+      <span>+</span>
+      <span>+</span>
+    </div>
+
+    <!-- Bottom Editorial Manifesto Row -->
+    <div
+      class="animate-editorial delay-300 mt-6 grid grid-cols-1 items-start gap-5 lg:mt-4 lg:grid-cols-12 lg:gap-8"
+    >
+      <!-- Mono Eyebrow -->
+      <div class="flex items-center gap-2.5 lg:col-span-4 lg:pt-2">
+        <span class="inline-block h-[2px] w-2 bg-accent"></span>
+        <Terminal class="h-3.5 w-3.5 text-accent" />
+        <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ink/75">
+          Engineered To Scale
+        </span>
+      </div>
+
+      <!-- Large Editorial Statement -->
+      <div class="flex items-end justify-between gap-6 lg:col-span-8">
+        <p class="max-w-2xl text-[clamp(1.375rem,2.85vw,2.5rem)] leading-[1.18] font-normal tracking-[-0.025em] text-ink">
+          Build faster. Scale smarter. We pair senior engineering with clear communication to turn
+          ambitious ideas into production-grade software.
+        </p>
+
+        <span
+          class="hidden shrink-0 items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] uppercase text-ink/50 xl:inline-flex"
+        >
+          <span>Scroll</span>
+          <ArrowDown class="h-3.5 w-3.5 text-accent animate-bounce" />
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Kinetic Pixel-Block Scroll Dissolve Seam (sits right below the 100dvh fold) -->
+<div
+  id="hero-pixel-seam"
+  aria-hidden="true"
+  class="pointer-events-none relative z-20 mt-0 grid h-20 w-full grid-cols-[repeat(14,minmax(0,1fr))] grid-rows-3 bg-transparent sm:h-24 md:grid-cols-[repeat(32,minmax(0,1fr))] md:grid-rows-3"
+></div>
+
+<script>
+  const heroSection = document.getElementById('hero-section');
+  const heroVideo = document.getElementById('hero-video');
+  const heroWordmark = document.getElementById('hero-wordmark');
+  const pixelSeam = document.getElementById('hero-pixel-seam');
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
+  if (conn?.saveData && heroVideo instanceof HTMLVideoElement) {
+    heroVideo.pause();
+    heroVideo.removeAttribute('autoplay');
+  }
+
+  if (pixelSeam) {
+    const isDesktop = window.innerWidth >= 768;
+    const cols = isDesktop ? 32 : 14;
+    const rows = 3;
+    const total = cols * rows;
+
+    // Scattered green accent cells across all 3 rows (some translucent, some solid)
+    const greenCells = new Set([
+      Math.floor(cols * 0.56),
+      Math.floor(cols * 0.94),
+      cols + Math.floor(cols * 0.22),
+      cols + Math.floor(cols * 0.81),
+      cols * 2 + Math.floor(cols * 0.14),
+      cols * 2 + Math.floor(cols * 0.68),
+    ]);
+
+    for (let i = 0; i < total; i++) {
+      const row = Math.floor(i / cols);
+      const col = i % cols;
+      const hash = ((col * 43 + row * 19 + col * row * 7) % 29) / 29;
+
+      const cell = document.createElement('div');
+      cell.className = 'w-full h-full transition-colors duration-200';
+      cell.dataset.row = String(row);
+      cell.dataset.hash = hash.toFixed(3);
+      if (greenCells.has(i)) {
+        cell.dataset.accent = 'true';
+      }
+      pixelSeam.appendChild(cell);
+    }
+
+    const cells = Array.from(pixelSeam.children) as HTMLElement[];
+
+    const updateKineticScroll = () => {
+      if (!heroSection) return;
+      const rect = heroSection.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const progress = Math.min(Math.max(-rect.top / (vh * 0.8), 0), 1);
+
+      if (!prefersReducedMotion) {
+        if (heroVideo) {
+          const scale = 1 + progress * 0.08;
+          const yOffset = progress * 140;
+          heroVideo.style.transform = `translate3d(0, ${yOffset}px, 0) scale(${scale})`;
+        }
+        if (heroWordmark) {
+          const yOffset = progress * -32;
+          const opacity = Math.max(1 - progress * 1.1, 0);
+          heroWordmark.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+          heroWordmark.style.opacity = String(opacity);
+        }
+      }
+
+      for (const cell of cells) {
+        const row = Number(cell.dataset.row);
+        const hash = Number(cell.dataset.hash);
+        const isAccent = cell.dataset.accent === 'true';
+
+        if (row === 2) {
+          // Bottom row: mostly solid #070908, with a few cutout notches & green accents
+          if (isAccent) {
+            cell.style.backgroundColor = progress > 0.72 ? '#070908' : '#22c55e';
+          } else if (hash > 0.72 && progress < 0.45) {
+            cell.style.backgroundColor = 'rgba(7, 9, 8, 0.25)';
+          } else {
+            cell.style.backgroundColor = '#070908';
+          }
+        } else if (row === 1) {
+          // Middle row: mix of frosted-light, dark-tinted, solid #070908, cutouts, and green cells
+          if (isAccent) {
+            cell.style.backgroundColor =
+              progress > 0.15 && progress < 0.78 ? '#22c55e' : 'rgba(34, 197, 94, 0.48)';
+          } else if (progress > 0.28 + hash * 0.48) {
+            cell.style.backgroundColor = '#070908';
+          } else if (hash > 0.68) {
+            cell.style.backgroundColor = 'rgba(255, 255, 255, 0.12)';
+          } else if (hash > 0.36) {
+            cell.style.backgroundColor = `rgba(7, 9, 8, ${(0.35 + hash * 0.45).toFixed(2)})`;
+          } else {
+            cell.style.backgroundColor = 'transparent';
+          }
+        } else {
+          // Top row: sparse floating frosted, dark-tinted, and green pixels
+          if (isAccent && progress > 0.08) {
+            cell.style.backgroundColor = 'rgba(34, 197, 94, 0.45)';
+          } else if (hash > 0.78 && progress > 0.06) {
+            cell.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+          } else if (hash > 0.54 && progress > 0.05) {
+            const alpha = Math.min(0.25 + progress * 0.55, 0.85);
+            cell.style.backgroundColor = `rgba(7, 9, 8, ${alpha.toFixed(2)})`;
+          } else {
+            cell.style.backgroundColor = 'transparent';
+          }
+        }
+      }
+    };
+
+    updateKineticScroll();
+    window.addEventListener('scroll', () => requestAnimationFrame(updateKineticScroll), {
+      passive: true,
+    });
+  }
+</script>

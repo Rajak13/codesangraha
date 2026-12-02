@@ -1,0 +1,176 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+
+interface Project {
+  name: string;
+  subtitle: string;
+  image: string;
+  tags: string[];
+  href: string;
+  aspectClass: string;
+  offsetClass: string;
+}
+
+const projects: Project[] = [
+  {
+    name: 'RupeSangraha',
+    subtitle: 'Fintech Platform • Mobile Payments',
+    image: '/assets/images/rupesangraha.avif',
+    tags: ['Fintech', 'Web App', 'Payments', 'UI/UX'],
+    href: '/portfolio#rupesangraha',
+    aspectClass: 'aspect-[16/10]',
+    offsetClass: 'md:col-span-7',
+  },
+  {
+    name: 'SikshaSangraha',
+    subtitle: 'EdTech Portal • Learning & Analytics',
+    image: '/assets/images/sikshasangraha.avif',
+    tags: ['EdTech', 'Dashboard', 'API', 'Cloud'],
+    href: '/portfolio#sikshasangraha',
+    aspectClass: 'aspect-[16/10] md:aspect-[4/4.3]',
+    offsetClass: 'md:col-span-5 md:mt-32',
+  },
+  {
+    name: 'ShopSangraha',
+    subtitle: 'E-commerce Engine • Mobile-First',
+    image: '/assets/images/shopsangraha.avif',
+    tags: ['E-commerce', 'Mobile', 'Storefront', 'Sync'],
+    href: '/portfolio#shopsangraha',
+    aspectClass: 'aspect-[16/10] md:aspect-[4/3]',
+    offsetClass: 'md:col-span-6 md:-mt-12',
+  },
+];
+---
+
+<section
+  id="recent-work-section"
+  class="relative z-20 overflow-hidden border-t border-white/10 bg-surface py-24 text-ink sm:py-32"
+>
+  <!-- Unique Architectural Background: Soft Emerald Radial Depth + Vertical Structural Rails -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-0"
+  >
+    <div
+      class="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(34,197,94,0.08),transparent_50%),radial-gradient(circle_at_15%_82%,rgba(34,197,94,0.05),transparent_48%)]"
+    ></div>
+    <div class="mx-auto hidden h-full max-w-[1440px] px-10 lg:block">
+      <div class="relative h-full w-full border-x border-white/[0.04]">
+        <div class="absolute inset-y-0 left-1/3 w-px bg-white/[0.04]"></div>
+        <div class="absolute inset-y-0 left-2/3 w-px bg-white/[0.04]"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+    <!-- Editorial Header -->
+    <div class="mx-auto max-w-2xl text-center">
+      <div class="inline-flex items-center gap-2">
+        <span class="h-1.5 w-1.5 bg-accent"></span>
+        <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-ink-muted">
+          Selected Work
+        </span>
+      </div>
+      <h2 class="mt-4 text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] font-normal tracking-[-0.03em] text-ink">
+        Products built to <span class="font-display text-accent-bright">ship &amp; scale.</span>
+      </h2>
+    </div>
+
+    <!-- Asymmetric Staggered Showcase Grid -->
+    <div class="work-grid mt-14 grid grid-cols-1 items-start gap-x-10 gap-y-12 md:mt-20 md:grid-cols-12 md:gap-y-16 lg:gap-x-16">
+      {
+        projects.map((project) => (
+          <a href={project.href} class:list={['work-card group block transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]', project.offsetClass]}>
+            <!-- Image Container (scales container itself on hover) -->
+            <div
+              class:list={[
+                'relative w-full origin-center overflow-hidden bg-[#0c0f0d] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]',
+                project.aspectClass,
+              ]}
+            >
+              <img
+                src={project.image}
+                alt={project.name}
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+
+              <!-- Subtle Vignette -->
+              <div class="pointer-events-none absolute inset-0 bg-black/20 transition-colors duration-500 group-hover:bg-black/40" />
+
+              <!-- Centered Inset Hover Card + VIEW Pill (visible on touch, hover-revealed on desktop) -->
+              <div class="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
+                <div class="relative flex w-40 scale-100 flex-col items-center justify-center border border-white/30 bg-black/55 px-4 py-2.5 opacity-95 backdrop-blur-md transition-all duration-300 md:w-52 md:scale-95 md:py-3 md:opacity-0 md:group-hover:scale-100 md:group-hover:opacity-100">
+                  <span class="inline-flex items-center gap-2 bg-ink px-3 py-1 font-mono text-[10px] font-medium tracking-[0.16em] uppercase text-[#070908]">
+                    <span>View</span>
+                    <ArrowRight class="h-3 w-3 text-accent-deep" />
+                  </span>
+                </div>
+              </div>
+
+              <!-- Bottom-Right Micro Tag Strip -->
+              <div class="pointer-events-none absolute right-3 bottom-3 left-3 flex flex-wrap justify-end gap-1.5">
+                {project.tags.map((tag) => (
+                  <span class="border border-white/20 bg-black/75 px-2 py-0.5 font-mono text-[9px] tracking-[0.12em] uppercase text-ink/90 backdrop-blur-sm">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <!-- Project Title & Mono Subtitle -->
+            <div class="mt-4 flex items-baseline justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-semibold tracking-[-0.01em] uppercase text-ink transition-colors duration-200 group-hover:text-accent-bright sm:text-xl">
+                  {project.name}
+                </h3>
+                <p class="mt-1 font-mono text-[11px] tracking-[0.12em] uppercase text-ink-muted">
+                  {project.subtitle}
+                </p>
+              </div>
+              <ArrowUpRight class="h-4 w-4 shrink-0 text-ink-muted transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+            </div>
+          </a>
+        ))
+      }
+
+      <!-- Balanced 4th Slot: Archive / View All CTA Card -->
+      <div class="flex flex-col justify-between border border-white/12 bg-[#0c0f0d] p-8 md:col-span-5 md:col-start-8 md:mt-20 sm:p-10">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="h-1.5 w-1.5 bg-accent"></span>
+            <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-muted">
+              Full Archive
+            </span>
+          </div>
+          <h3 class="mt-5 font-display text-3xl leading-[1.1] font-normal text-ink sm:text-4xl">
+            Explore all case studies.
+          </h3>
+          <p class="mt-4 text-sm leading-[1.6] text-ink-muted">
+            Dive into the architecture, design systems, and engineering decisions behind every
+            product we ship.
+          </p>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-white/10">
+          <a
+            href="/portfolio"
+            class="group inline-flex w-full items-center justify-between bg-accent px-5 py-3.5 text-[13px] font-semibold text-[#041108] transition-colors hover:bg-accent-bright"
+          >
+            <span>View Full Portfolio</span>
+            <ArrowRight class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 768px) {
+    .work-grid:has(.work-card:hover) .work-card:not(:hover) {
+      transform: scale(0.975);
+      opacity: 0.72;
+    }
+  }
+</style>

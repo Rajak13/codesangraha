@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build output & Astro cache
+dist/
+.astro/
+
+# OS & Editor
+.DS_Store
+.vscode/
+
+# Reference screen recordings (not part of site build)
+*.mov
+ScreenRecording*/
