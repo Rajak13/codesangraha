@@ -25,19 +25,32 @@ const isActive = (href: string) => {
   class="fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300"
 >
   <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-10">
-    <!-- Brand Mark -->
+    <!-- Brand Mark (clean transparent hexagon mark, no white box) -->
     <a
       href="/"
       class="group flex items-center gap-2.5 transition-opacity hover:opacity-85"
       aria-label="Code Sangraha Home"
     >
-      <img
-        src="/assets/images/logo.jpg"
-        alt="Code Sangraha"
-        width="32"
-        height="32"
-        class="h-8 w-8 rounded-[3px] bg-white object-contain p-0.5 transition-transform duration-300 group-hover:scale-105"
-      />
+      <svg
+        width="30"
+        height="30"
+        viewBox="0 0 32 32"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="nav-brand shrink-0 transition-transform duration-300 group-hover:scale-105"
+      >
+        <path
+          d="M16 2.5L27.5 9.2V22.8L16 29.5L4.5 22.8V9.2L16 2.5Z"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path
+          d="M21 12.2L16 9.3L11 12.2V19.8L16 22.7L21 19.8"
+          stroke="#22c55e"
+          stroke-width="2.2"
+          stroke-linecap="square"
+        />
+      </svg>
       <span class="nav-brand hidden font-mono text-xs tracking-[0.14em] uppercase sm:inline-block">
         Code Sangraha
       </span>

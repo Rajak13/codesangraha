@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ArrowUpRight, ArrowDown, Terminal, MapPin } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight, ArrowDown } from '@lucide/astro';
 ---
 
 <section id="hero-section" class="relative min-h-dvh w-full bg-surface">
@@ -9,7 +9,7 @@ import { ArrowRight, ArrowUpRight, ArrowDown, Terminal, MapPin } from '@lucide/a
       src="/assets/images/hero-poster.jpg"
       alt=""
       aria-hidden="true"
-      class="absolute inset-0 h-full w-full object-cover object-[46%_48%] opacity-85 md:object-center md:opacity-75"
+      class="absolute inset-0 h-full w-full object-cover object-[46%_48%] opacity-90 md:object-center md:opacity-85"
     />
     <video
       id="hero-video"
@@ -19,17 +19,17 @@ import { ArrowRight, ArrowUpRight, ArrowDown, Terminal, MapPin } from '@lucide/a
       playsinline
       disablepictureinpicture
       preload="metadata"
-      class="relative h-full w-full object-cover object-[46%_48%] opacity-85 transition-opacity duration-300 will-change-transform md:object-center md:opacity-75"
+      class="relative h-full w-full object-cover object-[46%_48%] opacity-90 transition-opacity duration-300 will-change-transform md:object-center md:opacity-85"
     >
       <source src="/assets/video/hero-bg.mp4" type="video/mp4" />
     </video>
 
-    <!-- Editorial Dark Scrims for Readability -->
+    <!-- Balanced Editorial Scrims (preserves video contrast without muddying) -->
     <div
-      class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/85"
+      class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/75"
     ></div>
     <div
-      class="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/40"
+      class="absolute inset-0 bg-gradient-to-r from-black/45 via-transparent to-black/25"
     ></div>
   </div>
 
@@ -54,15 +54,8 @@ import { ArrowRight, ArrowUpRight, ArrowDown, Terminal, MapPin } from '@lucide/a
     </div>
 
     <!-- Top-Left Intro + CTAs -->
-    <div class="animate-editorial mt-4 max-w-md lg:mt-0">
-      <div class="mb-4 inline-flex items-center gap-2 border border-white/15 bg-black/40 px-3 py-1 backdrop-blur-sm">
-        <MapPin class="h-3 w-3 text-accent" />
-        <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-ink/80">
-          Nepal &bull; Think Software Think Us
-        </span>
-      </div>
-
-      <p class="text-[15px] leading-[1.55] font-normal text-ink/90 sm:text-base">
+    <div class="animate-editorial mt-2 max-w-[400px] lg:mt-0">
+      <p class="text-[14.5px] leading-[1.55] font-normal text-ink/90 sm:text-[15px]">
         Code Sangraha is a software agency where clean architecture meets rapid execution. From
         custom web apps to scalable platforms, we engineer digital products built to ship fast and
         scale.
@@ -122,20 +115,19 @@ import { ArrowRight, ArrowUpRight, ArrowDown, Terminal, MapPin } from '@lucide/a
 
     <!-- Bottom Editorial Manifesto Row -->
     <div
-      class="animate-editorial delay-300 mt-6 grid grid-cols-1 items-start gap-5 lg:mt-4 lg:grid-cols-12 lg:gap-8"
+      class="animate-editorial delay-300 mt-4 grid grid-cols-1 items-start gap-5 lg:mt-2 lg:grid-cols-12 lg:gap-8"
     >
       <!-- Mono Eyebrow -->
       <div class="flex items-center gap-2.5 lg:col-span-4 lg:pt-2">
         <span class="inline-block h-[2px] w-2 bg-accent"></span>
-        <Terminal class="h-3.5 w-3.5 text-accent" />
         <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ink/75">
           Engineered To Scale
         </span>
       </div>
 
-      <!-- Large Editorial Statement -->
+      <!-- Compact Editorial Statement (lets Code Sangraha wordmark dominate) -->
       <div class="flex items-end justify-between gap-6 lg:col-span-8">
-        <p class="max-w-2xl text-[clamp(1.375rem,2.85vw,2.5rem)] leading-[1.18] font-normal tracking-[-0.025em] text-ink">
+        <p class="max-w-xl text-[clamp(1.2rem,2.1vw,1.85rem)] leading-[1.28] font-normal tracking-[-0.02em] text-ink/95">
           Build faster. Scale smarter. We pair senior engineering with clear communication to turn
           ambitious ideas into production-grade software.
         </p>
