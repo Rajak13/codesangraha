@@ -180,7 +180,11 @@ const isActive = (href: string) => {
   }
 
   /* Light Surface (when over warm-stone light sections) */
-  #site-navbar[data-nav-theme='light'] {
+  #site-navbar[data-nav-theme='light'][data-scrolled='false'] {
+    background-color: transparent;
+    border-color: transparent;
+  }
+  #site-navbar[data-nav-theme='light'][data-scrolled='true'] {
     background-color: rgba(241, 239, 233, 0.94);
     backdrop-filter: blur(12px);
     border-color: rgba(23, 25, 24, 0.1);
