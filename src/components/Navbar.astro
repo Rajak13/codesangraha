@@ -1,15 +1,15 @@
 ---
-import { ArrowUpRight, Layers, Briefcase, Users, Info, Mail, Home } from '@lucide/astro';
+import { ArrowUpRight } from '@lucide/astro';
 
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
-  { label: 'Home', href: '/', icon: Home },
-  { label: 'Services', href: '/services', icon: Layers },
-  { label: 'Portfolio', href: '/portfolio', icon: Briefcase },
-  { label: 'Team', href: '/team', icon: Users },
-  { label: 'About', href: '/about', icon: Info },
-  { label: 'Contact', href: '/contact', icon: Mail },
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
+  { label: 'Portfolio', href: '/portfolio' },
+  { label: 'Team', href: '/team' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 const isActive = (href: string) => {
@@ -22,10 +22,11 @@ const isActive = (href: string) => {
   id="site-navbar"
   data-nav-theme="dark"
   data-scrolled="false"
+  data-drawer-open="false"
   class="fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300"
 >
   <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-10">
-    <!-- Brand Mark (clean transparent hexagon mark, no white box) -->
+    <!-- Brand Mark (Theme-Aware Vector Emblem) -->
     <a
       href="/"
       class="group flex items-center gap-2.5 transition-opacity hover:opacity-85"
@@ -34,21 +35,25 @@ const isActive = (href: string) => {
       <svg
         width="30"
         height="30"
-        viewBox="0 0 32 32"
+        viewBox="0 0 36 36"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         class="nav-brand shrink-0 transition-transform duration-300 group-hover:scale-105"
       >
+        <!-- Outer Hexagon C-Mark matching Code Sangraha emblem -->
         <path
-          d="M16 2.5L27.5 9.2V22.8L16 29.5L4.5 22.8V9.2L16 2.5Z"
-          stroke="currentColor"
-          stroke-width="2"
+          d="M18 3L31 10.5V16L22.5 21L18 18.4V13.8L25.5 9.5L18 5.2L7 11.5V24.5L16.5 30V33L5 26.3V9.7L18 3Z"
+          fill="currentColor"
+        />
+        <!-- Inner Green Accent -->
+        <path
+          d="M19.5 33V26.2L29 20.7V16.8L31 15.6V26.3L19.5 33Z"
+          fill="#22c55e"
         />
         <path
-          d="M21 12.2L16 9.3L11 12.2V19.8L16 22.7L21 19.8"
-          stroke="#22c55e"
-          stroke-width="2.2"
-          stroke-linecap="square"
+          d="M18 11.2L23.2 14.2V18.8L18 21.8L12.8 18.8V14.2L18 11.2Z"
+          fill="#22c55e"
+          fill-opacity="0.9"
         />
       </svg>
       <span class="nav-brand hidden font-mono text-xs tracking-[0.14em] uppercase sm:inline-block">
@@ -97,7 +102,7 @@ const isActive = (href: string) => {
       id="mobile-menu-toggle"
       aria-label="Toggle navigation menu"
       aria-expanded="false"
-      class="nav-toggle flex h-9 w-9 flex-col items-end justify-center gap-1.5 lg:hidden"
+      class="nav-toggle flex h-10 w-10 cursor-pointer flex-col items-end justify-center gap-1.5 lg:hidden"
     >
       <span class="h-[1.5px] w-6 bg-current transition-transform duration-300" data-bar="top"></span>
       <span class="h-[1.5px] w-4 bg-current transition-all duration-300" data-bar="bottom"></span>
@@ -105,61 +110,86 @@ const isActive = (href: string) => {
   </div>
 </header>
 
-<!-- Mobile Drawer -->
+<!-- Solid Editorial Mobile Drawer (100% Opaque, Zero Bleed-Through) -->
 <div
   id="mobile-drawer"
-  class="fixed inset-0 z-40 hidden flex-col justify-between bg-surface/95 px-6 pt-24 pb-10 backdrop-blur-xl lg:hidden"
+  class="fixed inset-0 z-40 hidden flex-col justify-between overflow-y-auto bg-[#070908] px-6 pt-24 pb-8 text-ink lg:hidden"
 >
-  <nav class="flex flex-col gap-5" aria-label="Mobile Navigation">
-    {
-      navLinks.map((link, idx) => {
-        const Icon = link.icon;
-        return (
-          <a
-            href={link.href}
-            class:list={[
-              'flex items-center justify-between border-b border-white/10 pb-3 text-2xl font-medium tracking-tight transition-colors',
-              isActive(link.href) ? 'text-accent-bright' : 'text-ink/85 hover:text-ink',
-            ]}
-          >
-            <span class="flex items-center gap-3">
-              <Icon class="h-5 w-5 text-accent/80" />
-              <span>{link.label}</span>
-            </span>
-            <span class="font-mono text-xs text-ink-muted">0{idx + 1}</span>
-          </a>
-        );
-      })
-    }
-  </nav>
+  <div>
+    <div class="mb-6 flex items-center justify-between border-b border-white/10 pb-3 font-mono text-[10px] tracking-[0.18em] uppercase text-ink-muted">
+      <span>00 // Navigation</span>
+      <span class="flex items-center gap-1.5 text-accent">
+        <span class="h-1.5 w-1.5 bg-accent"></span> Menu
+      </span>
+    </div>
 
-  <div class="flex flex-col gap-3">
+    <nav class="flex flex-col divide-y divide-white/10" aria-label="Mobile Navigation">
+      {
+        navLinks.map((link, idx) => {
+          const active = isActive(link.href);
+          return (
+            <a
+              href={link.href}
+              class:list={[
+                'group flex items-center justify-between py-4 transition-colors',
+                active ? 'text-accent-bright' : 'text-ink/85 hover:text-ink',
+              ]}
+            >
+              <span class="flex items-baseline gap-4">
+                <span class="font-mono text-xs tracking-[0.14em] text-ink-muted">
+                  0{idx + 1}
+                </span>
+                <span class="text-2xl font-normal tracking-[-0.02em]">
+                  {link.label}
+                </span>
+              </span>
+
+              {active ? (
+                <span class="h-2 w-2 bg-accent" />
+              ) : (
+                <ArrowUpRight class="h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+              )}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+
+  <div class="mt-8 flex flex-col gap-5 border-t border-white/10 pt-6">
     <a
       href="/quote"
-      class="flex items-center justify-between bg-accent px-5 py-3.5 text-sm font-semibold text-[#041108]"
+      class="flex items-center justify-between bg-accent px-5 py-4 text-sm font-semibold text-[#041108] transition-colors hover:bg-accent-bright"
     >
       <span>Get a Quote</span>
       <ArrowUpRight class="h-4 w-4" />
     </a>
-    <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-      Nepal &bull; Think Software Think Us
-    </p>
+
+    <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.12em] uppercase text-ink-muted">
+      <span>Dharan, Nepal</span>
+      <a href="mailto:codesangraha@gmail.com" class="text-ink/80 hover:text-accent-bright">
+        codesangraha@gmail.com
+      </a>
+    </div>
   </div>
 </div>
 
 <style>
-  /* Dark Surface (default & at top of hero) */
+  /* Dark Surface (default & when mobile drawer is open) */
   #site-navbar[data-nav-theme='dark'][data-scrolled='false'] {
     background-color: transparent;
     border-color: transparent;
   }
-  #site-navbar[data-nav-theme='dark'][data-scrolled='true'] {
-    background-color: rgba(7, 9, 8, 0.92);
+  #site-navbar[data-nav-theme='dark'][data-scrolled='true'],
+  #site-navbar[data-drawer-open='true'] {
+    background-color: rgba(7, 9, 8, 0.96);
     backdrop-filter: blur(12px);
     border-color: rgba(255, 255, 255, 0.08);
   }
   #site-navbar[data-nav-theme='dark'] .nav-brand,
-  #site-navbar[data-nav-theme='dark'] .nav-toggle {
+  #site-navbar[data-nav-theme='dark'] .nav-toggle,
+  #site-navbar[data-drawer-open='true'] .nav-brand,
+  #site-navbar[data-drawer-open='true'] .nav-toggle {
     color: #f4f6f5;
   }
   #site-navbar[data-nav-theme='dark'] .nav-link {
@@ -179,18 +209,18 @@ const isActive = (href: string) => {
     background-color: rgba(255, 255, 255, 0.09);
   }
 
-  /* Light Surface (when over warm-stone light sections) */
-  #site-navbar[data-nav-theme='light'][data-scrolled='false'] {
+  /* Light Surface (when over warm-stone light sections and drawer is closed) */
+  #site-navbar[data-nav-theme='light'][data-drawer-open='false'][data-scrolled='false'] {
     background-color: transparent;
     border-color: transparent;
   }
-  #site-navbar[data-nav-theme='light'][data-scrolled='true'] {
+  #site-navbar[data-nav-theme='light'][data-drawer-open='false'][data-scrolled='true'] {
     background-color: rgba(241, 239, 233, 0.94);
     backdrop-filter: blur(12px);
     border-color: rgba(23, 25, 24, 0.1);
   }
-  #site-navbar[data-nav-theme='light'] .nav-brand,
-  #site-navbar[data-nav-theme='light'] .nav-toggle {
+  #site-navbar[data-nav-theme='light'][data-drawer-open='false'] .nav-brand,
+  #site-navbar[data-nav-theme='light'][data-drawer-open='false'] .nav-toggle {
     color: #171918;
   }
   #site-navbar[data-nav-theme='light'] .nav-link {
@@ -244,6 +274,7 @@ const isActive = (href: string) => {
     if (!drawer || drawer.classList.contains('hidden')) return;
     drawer.classList.add('hidden');
     drawer.classList.remove('flex');
+    navbar?.setAttribute('data-drawer-open', 'false');
     toggleBtn?.setAttribute('aria-expanded', 'false');
     topBar?.style.removeProperty('transform');
     bottomBar?.style.removeProperty('width');
@@ -257,6 +288,7 @@ const isActive = (href: string) => {
     } else {
       drawer?.classList.remove('hidden');
       drawer?.classList.add('flex');
+      navbar?.setAttribute('data-drawer-open', 'true');
       toggleBtn.setAttribute('aria-expanded', 'true');
       topBar?.style.setProperty('transform', 'translateY(3.5px) rotate(45deg)');
       bottomBar?.style.setProperty('width', '1.5rem');

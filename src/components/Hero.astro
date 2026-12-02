@@ -1,16 +1,21 @@
 ---
 import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 
-// 10 cols x 7 rows organic pixel cluster (1 = green pixel, 0 = empty)
-// Contained to the right-side hero zone, interactive on hover/tap
+// 18 cols x 12 rows bold stepped pixel formation (Reference #2 density, right-side zone)
+// 1 = active green pixel, 0 = empty
 const pixelMatrix = [
-  [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
-  [0, 0, 1, 1, 1, 1, 1, 1, 0, 0],
-  [0, 1, 1, 1, 1, 1, 1, 1, 1, 0],
-  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-  [0, 1, 1, 1, 1, 1, 1, 1, 0, 0],
-  [0, 0, 1, 1, 1, 1, 1, 0, 0, 0],
-  [0, 0, 0, 1, 1, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+  [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+  [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
 ];
 ---
 
@@ -19,11 +24,11 @@ const pixelMatrix = [
   data-nav-surface="light"
   class="relative flex min-h-dvh w-full flex-col justify-between overflow-hidden bg-[#f1efe9] text-[#171918]"
 >
-  <!-- Contained Interactive Green Pixel Cluster (Right-Side Zone Only) -->
+  <!-- Contained Stepped Pixel Formation (Beside wordmark on mobile, right-side zone on desktop) -->
   <div
     id="hero-pixel-cluster"
     aria-hidden="true"
-    class="pointer-events-auto absolute top-24 right-4 z-10 grid grid-cols-10 gap-0 opacity-90 sm:top-28 sm:right-8 lg:top-24 lg:right-12"
+    class="pointer-events-auto absolute top-[54%] right-0 z-10 grid -translate-y-1/2 grid-cols-18 gap-0 sm:top-20 sm:translate-y-0"
   >
     {
       pixelMatrix.map((row, rIdx) =>
@@ -33,9 +38,9 @@ const pixelMatrix = [
             data-row={rIdx}
             data-col={cIdx}
             class:list={[
-              'h-5 w-5 transition-all duration-300 ease-out sm:h-7 sm:w-7 lg:h-9 lg:w-9',
+              'h-4 w-4 transition-all duration-300 ease-out sm:h-6 sm:w-6 md:h-7 md:w-7 lg:h-9 lg:w-9',
               active
-                ? 'cursor-crosshair bg-accent hover:scale-90 hover:bg-[#171918]'
+                ? 'cursor-crosshair bg-accent/90 hover:scale-90 hover:bg-[#171918]'
                 : 'pointer-events-none bg-transparent',
             ]}
           />
@@ -44,87 +49,115 @@ const pixelMatrix = [
     }
   </div>
 
-  <!-- Main Editorial Container -->
+  <!-- AESTRA-Matched Editorial Grid Container -->
   <div
-    class="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-5 pt-24 pb-8 sm:px-8 sm:pt-28 sm:pb-10 lg:px-10"
+    class="pointer-events-none relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-5 pt-24 pb-10 sm:px-8 sm:pt-28 sm:pb-12 lg:px-10 lg:pt-28 lg:pb-14"
   >
-    <!-- Top Editorial Subhead (Reference #1 style) -->
-    <div class="animate-editorial max-w-2xl">
-      <div class="flex items-center gap-2.5">
-        <span class="h-2 w-2 bg-accent"></span>
-        <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-[#575b58]">
-          Nepal Software Engineering Studio
-        </span>
-      </div>
+    <!-- Top Architectural Markers (AESTRA parity) -->
+    <div class="flex items-start justify-between">
+      <span class="font-mono text-xs text-[#171918]/45 lg:hidden">&#8988;</span>
+      <span class="hidden lg:block"></span>
 
-      <p class="mt-4 font-mono text-sm leading-[1.45] tracking-[0.04em] uppercase text-[#171918] sm:text-base lg:text-lg">
-        Build faster. Scale smarter.<br />
-        Clean architecture &mdash; measurable outcomes.
+      <div class="flex flex-col items-end gap-6">
+        <span class="hidden font-mono text-xs text-[#171918]/45 lg:inline">&#8989;</span>
+        <div class="flex items-center gap-1.5" aria-hidden="true">
+          <span class="signal-dot-a h-2 w-2 bg-accent"></span>
+          <span class="signal-dot-b h-2 w-2 bg-accent"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top-Left Intro + CTAs (AESTRA position) -->
+    <div class="animate-editorial pointer-events-auto mt-2 max-w-[400px] lg:mt-0">
+      <p class="text-[14.5px] leading-[1.55] font-normal text-[#171918]/90 sm:text-[15px]">
+        Code Sangraha is a software agency where clean architecture meets rapid execution. From
+        custom web apps to scalable platforms, we engineer digital products built to ship fast and
+        scale.
       </p>
 
-      <!-- Action Row -->
-      <div class="mt-6 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-5">
+      <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
         <a
           href="/quote"
-          class="group inline-flex items-center justify-between gap-4 bg-[#171918] px-5 py-3 text-[13px] font-medium text-[#f1efe9] transition-colors hover:bg-accent hover:text-[#041108] sm:justify-start"
+          class="group inline-flex w-full border border-[#171918]/30 p-[3px] transition-colors hover:border-accent sm:w-auto"
         >
-          <span>Start a Project</span>
-          <ArrowRight class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          <span
+            class="flex w-full items-center justify-between gap-6 bg-[#171918] px-5 py-3 text-[13px] font-medium text-[#f1efe9] transition-colors group-hover:bg-accent group-hover:text-[#041108] sm:w-auto sm:justify-start"
+          >
+            <span>Start a Project</span>
+            <ArrowRight class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </span>
         </a>
 
         <a
           href="/portfolio"
-          class="group inline-flex items-center justify-between gap-2 border-b border-[#171918]/25 pb-2 text-[13px] font-medium text-[#171918] transition-colors hover:border-accent sm:border-b-0 sm:pb-0"
+          class="group flex items-center justify-between border-b border-[#171918]/25 pb-2 text-[13px] font-medium text-[#171918] transition-colors hover:border-accent sm:justify-start sm:gap-2.5 sm:border-b-0 sm:pb-0"
         >
-          <span>See Our Work</span>
+          <span class="relative">
+            See Our Work
+            <span
+              class="absolute -bottom-1 left-0 hidden h-[1.5px] w-4 bg-accent transition-all duration-300 group-hover:w-full sm:block"
+            ></span>
+          </span>
           <ArrowUpRight class="h-4 w-4 text-accent-deep transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </a>
       </div>
     </div>
 
-    <!-- Flanking Mono Specs (Desktop) + Oversized Display Wordmark -->
-    <div class="relative mt-auto pt-16 sm:pt-20">
-      <div class="mb-4 hidden items-end justify-between font-mono text-[10px] leading-[1.6] tracking-[0.16em] uppercase text-[#575b58] md:flex">
-        <div>
-          <div>Dharan, Nepal</div>
-          <div>Web &bull; Mobile &bull; Cloud</div>
-          <div>Production-Grade Delivery</div>
-        </div>
-        <div class="text-right">
-          <div>&bull; Transparent Communication</div>
-          <div>&bull; Agile Architecture</div>
-          <div>&bull; Long-Term Support</div>
-        </div>
-      </div>
-
-      <!-- Oversized Roxborough CF Wordmark (Reference #1 scale + Reference #2 crispness) -->
+    <!-- Mid-Left Display Wordmark in Architype Stedelijk + Right Vertical Label (AESTRA position) -->
+    <div id="hero-wordmark" class="relative my-8 flex items-center justify-between will-change-transform lg:my-6">
       <h1
-        id="hero-wordmark"
-        class="animate-editorial delay-200 relative z-20 font-display text-[clamp(3.25rem,12.5vw,10.5rem)] leading-[0.88] font-normal tracking-[-0.03em] text-accent-deep select-none will-change-transform"
+        class="animate-editorial delay-200 font-hero text-[clamp(3rem,9.5vw,7.5rem)] leading-[0.94] font-normal tracking-[-0.02em] text-[#171918] select-none"
       >
         Code<br class="sm:hidden" /> Sangraha
       </h1>
+
+      <span
+        class="hidden font-mono text-[10px] tracking-[0.24em] uppercase text-[#171918]/50 [writing-mode:vertical-rl] rotate-180 lg:inline-block"
+      >
+        Software Agency
+      </span>
+    </div>
+
+    <!-- Crosshair Divider Marks -->
+    <div class="flex items-center justify-between font-mono text-xs text-[#171918]/35">
+      <span>+</span>
+      <span>+</span>
+    </div>
+
+    <!-- Bottom Editorial Manifesto Row (AESTRA position) -->
+    <div class="animate-editorial delay-300 mt-4 grid grid-cols-1 items-start gap-5 lg:mt-2 lg:grid-cols-12 lg:gap-8">
+      <div class="flex items-center gap-2.5 lg:col-span-4 lg:pt-2">
+        <span class="inline-block h-[2px] w-2 bg-accent"></span>
+        <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-[#171918]/75">
+          Engineered To Scale
+        </span>
+      </div>
+
+      <div class="lg:col-span-8">
+        <p class="max-w-xl rounded-sm bg-[#f1efe9]/80 px-2 py-1 text-[clamp(1.15rem,2vw,1.75rem)] leading-[1.28] font-normal tracking-[-0.02em] text-[#171918] backdrop-blur-[2px] sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+          Build faster. Scale smarter. We pair senior engineering with clear communication to turn
+          ambitious ideas into production-grade software.
+        </p>
+      </div>
     </div>
   </div>
 
   <!-- Himalayan Mountain Ridge Silhouette (bridges warm stone Hero into #070908 dark AboutScroll) -->
-  <div class="pointer-events-none relative z-10 -mt-14 w-full sm:-mt-24 lg:-mt-32">
+  <div class="pointer-events-none relative z-10 -mt-10 w-full sm:-mt-16 lg:-mt-20">
     <svg
-      viewBox="0 0 1440 220"
+      viewBox="0 0 1440 180"
       preserveAspectRatio="none"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      class="block h-24 w-full sm:h-36 lg:h-48"
+      class="block h-16 w-full sm:h-24 lg:h-32"
     >
-      <!-- Distant misty ridge -->
       <path
-        d="M0 155 L140 105 L260 138 L410 68 L545 122 L695 48 L840 112 L985 38 L1135 108 L1280 74 L1440 130 L1440 220 L0 220 Z"
+        d="M0 125 L140 80 L260 112 L410 48 L545 96 L695 34 L840 90 L985 26 L1135 88 L1280 56 L1440 105 L1440 180 L0 180 Z"
         fill="#16a34a"
-        fill-opacity="0.16"
+        fill-opacity="0.18"
       />
-      <!-- Foreground dark Himalayan ridge transitioning cleanly into #070908 AboutScroll -->
       <path
-        d="M0 180 L95 142 L215 168 L350 96 L475 152 L620 82 L765 145 L910 64 L1060 138 L1210 92 L1345 148 L1440 118 L1440 220 L0 220 Z"
+        d="M0 148 L95 114 L215 138 L350 76 L475 124 L620 62 L765 118 L910 46 L1060 110 L1210 72 L1345 120 L1440 92 L1440 180 L0 180 Z"
         fill="#070908"
       />
     </svg>
@@ -137,7 +170,7 @@ const pixelMatrix = [
   const heroSection = document.getElementById('hero-section');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Interactive hover/tap ripple strictly inside the pixel cluster
+  // Interactive hover/tap ripple strictly inside the pixel formation
   if (cluster) {
     const activePixels = Array.from(cluster.querySelectorAll('[data-px="1"]')) as HTMLElement[];
     const palette = ['#22c55e', '#4ade80', '#16a34a', '#171918'];
@@ -153,10 +186,10 @@ const pixelMatrix = [
 
         if (dist === 0) {
           px.style.backgroundColor = '#171918';
-          px.style.transform = 'scale(0.86)';
+          px.style.transform = 'scale(0.84)';
         } else if (dist === 1) {
           px.style.backgroundColor = '#4ade80';
-          px.style.transform = 'scale(0.94)';
+          px.style.transform = 'scale(0.92)';
         } else if (dist === 2) {
           px.style.backgroundColor = '#16a34a';
           px.style.transform = 'scale(1)';
@@ -166,13 +199,20 @@ const pixelMatrix = [
 
     const resetCluster = () => {
       activePixels.forEach((px, idx) => {
-        px.style.backgroundColor = idx % 7 === 0 ? '#16a34a' : '#22c55e';
+        px.style.backgroundColor = idx % 7 === 0 ? 'rgba(22, 163, 74, 0.92)' : 'rgba(34, 197, 94, 0.9)';
         px.style.transform = 'scale(1)';
       });
     };
 
+    let touchResetTimer: number | undefined;
+
     activePixels.forEach((px) => {
       px.addEventListener('mouseenter', () => triggerNeighborRipple(px));
+      px.addEventListener('touchstart', () => {
+        triggerNeighborRipple(px);
+        window.clearTimeout(touchResetTimer);
+        touchResetTimer = window.setTimeout(resetCluster, 650);
+      }, { passive: true });
       px.addEventListener('click', () => {
         const current = px.dataset.colorIdx ? Number(px.dataset.colorIdx) : 0;
         const next = (current + 1) % palette.length;
@@ -190,7 +230,7 @@ const pixelMatrix = [
       const rect = heroSection.getBoundingClientRect();
       const vh = window.innerHeight || 1;
       const progress = Math.min(Math.max(-rect.top / vh, 0), 1);
-      wordmark.style.transform = `translate3d(0, ${progress * 42}px, 0)`;
+      wordmark.style.transform = `translate3d(0, ${progress * 36}px, 0)`;
     };
 
     window.addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });

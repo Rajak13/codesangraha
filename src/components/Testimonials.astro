@@ -164,15 +164,15 @@ const reviews: Review[] = [
       </div>
     </div>
 
-    <!-- Bottom 5-Client Selector Strip (horizontal snap-scroll on mobile, 5-col grid on lg) -->
-    <div class="flex snap-x snap-mandatory overflow-x-auto border-t border-[#171918]/15 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-5">
+    <!-- Bottom 5-Client Selector Strip (Desktop only — hidden on mobile) -->
+    <div class="hidden border-t border-[#171918]/15 md:grid md:grid-cols-5">
       {
         reviews.map((review, idx) => (
           <button
             type="button"
             data-review-tab={idx}
             data-active={idx === 0 ? 'true' : undefined}
-            class="review-tab group relative min-w-[220px] shrink-0 snap-start cursor-pointer border-r border-b border-[#171918]/10 px-4 py-5 text-left transition-colors duration-200 hover:bg-[#e7e3d9] sm:min-w-0 lg:border-b-0 lg:last:border-r-0"
+            class="review-tab group relative cursor-pointer border-r border-[#171918]/10 px-4 py-5 text-left transition-colors duration-200 hover:bg-[#e7e3d9] last:border-r-0"
           >
             <span class="review-indicator absolute inset-x-0 top-0 h-[2px] bg-transparent transition-colors duration-300" />
             <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] uppercase text-[#575b58]">
@@ -235,12 +235,35 @@ const reviews: Review[] = [
     if (counter) counter.textContent = `0${idx + 1}`;
   };
 
+  // Auto-advance reviews continuously (pauses on hover, resets cleanly after manual interaction)
+  let autoTimer: number | undefined;
+
+  const startAutoPlay = () => {
+    window.clearInterval(autoTimer);
+    autoTimer = window.setInterval(() => {
+      showReview(active + 1);
+    }, 4500);
+  };
+
+  const resetAutoPlay = () => {
+    startAutoPlay();
+  };
+
   tabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => showReview(idx));
+    tab.addEventListener('click', () => {
+      showReview(idx);
+      resetAutoPlay();
+    });
   });
 
-  prevBtn?.addEventListener('click', () => showReview(active - 1));
-  nextBtn?.addEventListener('click', () => showReview(active + 1));
+  prevBtn?.addEventListener('click', () => {
+    showReview(active - 1);
+    resetAutoPlay();
+  });
+  nextBtn?.addEventListener('click', () => {
+    showReview(active + 1);
+    resetAutoPlay();
+  });
 
   // Touch swipe support on quote stage for mobile
   const stage = document.getElementById('testimonials-stage');
@@ -260,15 +283,26 @@ const reviews: Review[] = [
       const dx = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(dx) > 45) {
         showReview(dx < 0 ? active + 1 : active - 1);
+        resetAutoPlay();
       }
     },
     { passive: true },
   );
 
-  // Keyboard arrow navigation when focused inside testimonials
+  // Keyboard arrow navigation & hover pause
   const sectionEl = document.getElementById('testimonials-section');
   sectionEl?.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') showReview(active + 1);
-    if (e.key === 'ArrowLeft') showReview(active - 1);
+    if (e.key === 'ArrowRight') {
+      showReview(active + 1);
+      resetAutoPlay();
+    }
+    if (e.key === 'ArrowLeft') {
+      showReview(active - 1);
+      resetAutoPlay();
+    }
   });
+  sectionEl?.addEventListener('mouseenter', () => window.clearInterval(autoTimer));
+  sectionEl?.addEventListener('mouseleave', startAutoPlay);
+
+  startAutoPlay();
 </script>
