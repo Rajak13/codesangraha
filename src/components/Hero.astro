@@ -3,17 +3,23 @@ import { ArrowRight, ArrowUpRight, ArrowDown, Terminal, MapPin } from '@lucide/a
 ---
 
 <section id="hero-section" class="relative min-h-dvh w-full bg-surface">
-  <!-- Background Video + Scrims (extends slightly below 100dvh so pixel cutouts reveal video on scroll) -->
+  <!-- Background Video + Fallback Poster (extends slightly below 100dvh so pixel cutouts reveal media on scroll) -->
   <div class="pointer-events-none absolute inset-x-0 top-0 h-[calc(100%+7rem)] overflow-hidden">
+    <img
+      src="/assets/images/hero-poster.jpg"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 h-full w-full object-cover object-[46%_48%] opacity-85 md:object-center md:opacity-75"
+    />
     <video
       id="hero-video"
       autoplay
       muted
       loop
       playsinline
+      disablepictureinpicture
       preload="metadata"
-      poster="/assets/images/hero-poster.jpg"
-      class="h-full w-full object-cover object-[46%_48%] opacity-85 will-change-transform md:object-center md:opacity-75"
+      class="relative h-full w-full object-cover object-[46%_48%] opacity-85 transition-opacity duration-300 will-change-transform md:object-center md:opacity-75"
     >
       <source src="/assets/video/hero-bg.mp4" type="video/mp4" />
     </video>
@@ -160,9 +166,20 @@ import { ArrowRight, ArrowUpRight, ArrowDown, Terminal, MapPin } from '@lucide/a
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
-  if (conn?.saveData && heroVideo instanceof HTMLVideoElement) {
-    heroVideo.pause();
-    heroVideo.removeAttribute('autoplay');
+
+  if (heroVideo instanceof HTMLVideoElement) {
+    if (conn?.saveData || prefersReducedMotion) {
+      heroVideo.pause();
+      heroVideo.style.display = 'none';
+    } else {
+      const playPromise = heroVideo.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // Autoplay blocked (e.g. iOS Low Power Mode): hide video so poster shows without native play button
+          heroVideo.style.display = 'none';
+        });
+      }
+    }
   }
 
   if (pixelSeam) {
@@ -219,6 +236,11 @@ import { ArrowRight, ArrowUpRight, ArrowDown, Terminal, MapPin } from '@lucide/a
       }
 
       for (const cell of cells) {
+        if (progress <= 0.02) {
+          cell.style.backgroundColor = 'transparent';
+          continue;
+        }
+
         const row = Number(cell.dataset.row);
         const hash = Number(cell.dataset.hash);
         const isAccent = cell.dataset.accent === 'true';
